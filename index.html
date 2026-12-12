@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>موقع ورشة أوتوكا</title>
-<meta name="claude:search" content="موقع عربي جريء لورشة صيانة سيارات بالأحمر والأسود: سيارة متحركة بخطوط سرعة، شريط ماركات يتحرك، وأداة «اختر سيارتك» يختار فيها العميل الماركة والمشكلة فيظهر له ما سيُفحص وزر حجز واتساب جاهز. يعرض الخدمات والباقات وساعات العمل والعنوان. Bold car repair landing page with service picker.">
+<meta name="claude:search" content="موقع عربي جريء لورشة صيانة سيارات بالأحمر والأسود: صورة حقيقية لسيارة على رافعة في ورشة، شريط ماركات يتحرك، وأداة «اختر سيارتك» يختار فيها العميل الماركة والمشكلة فيظهر له ما سيُفحص وزر حجز واتساب جاهز. يعرض الخدمات والباقات وساعات العمل والعنوان. Bold car repair landing page with service picker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -44,25 +44,20 @@ header .btn{min-height:44px;padding:6px 18px;font-size:15px}
 .hero{position:relative;background:var(--red);overflow:hidden;padding-bottom:0}
 .hero::before{content:"";position:absolute;inset:auto -10% -1px -10%;height:34%;background:var(--blk);transform:skewY(-6deg);transform-origin:left bottom}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);align-items:center}
-.hero h1{font-size:clamp(46px,7.4vw,96px);line-height:1}
+.hero h1{font-size:clamp(46px,7.4vw,96px);line-height:1.25}
 .hero h1 em{font-style:normal;background:#000;color:#fff;padding:0 .18em;border-radius:8px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hero .sub{font-size:clamp(17px,1.6vw,20px);font-weight:600;margin-top:18px;max-width:28em}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .pills span{background:#000;color:#fff;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600}
 .stage{position:relative;padding-bottom:clamp(20px,4vw,48px)}
-.stage svg{width:100%;height:auto;display:block;overflow:visible}
-.media-note{position:absolute;bottom:4px;inset-inline-end:0;font-size:13px;color:#cfcfd2}
+.photo{margin:0;position:relative;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);border:4px solid #000;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.photo img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:45% 75%;animation:kb 14s ease-out both}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.35),transparent 45%)}
+@keyframes rise{from{opacity:0;transform:translateY(30px) rotate(-2deg)}to{opacity:1;transform:none}}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero::before{height:30%}}
 
-.car{animation:drive 1.3s cubic-bezier(.15,.8,.25,1) both}
-@keyframes drive{from{transform:translateX(-420px)}to{transform:none}}
-.wheel{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}
-@keyframes spin{to{transform:rotate(-360deg)}}
-.body{animation:bob .5s ease-in-out infinite alternate}
-@keyframes bob{to{transform:translateY(2px)}}
-.speed line{stroke:#fff;stroke-linecap:round;animation:zoom 1s linear infinite}
-@keyframes zoom{from{transform:translateX(-60px);opacity:0}30%{opacity:.9}to{transform:translateX(160px);opacity:0}}
 
 /* ticker */
 .ticker{background:#fff;color:#000;overflow:hidden;white-space:nowrap;border-block:4px solid #000}
@@ -196,34 +191,7 @@ footer img{height:28px;width:auto}
       <div class="pills"><span>السبت – الخميس ٧ص – ٩م</span><span>المنطقة الصناعية · المدينة المنورة</span></div>
     </div>
     <div class="stage">
-      <svg viewBox="0 0 640 330" role="img" aria-label="سيارة تدخل الورشة بسرعة">
-        <g class="speed">
-          <line x1="20" y1="120" x2="150" y2="120" stroke-width="5"/>
-          <line x1="0" y1="170" x2="110" y2="170" stroke-width="3" style="animation-delay:.3s"/>
-          <line x1="40" y1="215" x2="190" y2="215" stroke-width="6" style="animation-delay:.55s"/>
-          <line x1="10" y1="260" x2="100" y2="260" stroke-width="3" style="animation-delay:.15s"/>
-        </g>
-        <g class="car">
-          <ellipse cx="350" cy="300" rx="250" ry="14" fill="#000" opacity=".55"/>
-          <g class="body">
-            <path d="M110 250 C104 214 124 196 168 190 L238 182 C276 140 318 118 372 116 L432 118 C474 122 506 148 534 182 L566 190 C596 198 608 220 606 250 L604 268 L112 268 Z" fill="#0b0b0c"/>
-            <path d="M254 182 C284 148 316 134 360 132 L362 182 Z" fill="#9fb3c4"/>
-            <path d="M376 132 L428 134 C462 138 486 156 508 182 L376 182 Z" fill="#7d93a6"/>
-            <path d="M268 172 C290 150 312 142 340 140" stroke="#fff" stroke-width="4" opacity=".55" fill="none" stroke-linecap="round"/>
-            <rect x="364" y="130" width="10" height="54" fill="#0b0b0c"/>
-            <path d="M120 222 L604 222" stroke="#e3141c" stroke-width="8"/>
-            <path d="M120 222 L604 222" stroke="#ff6a6f" stroke-width="2" transform="translate(0 -3)"/>
-            <rect x="574" y="204" width="30" height="14" rx="4" fill="#fff6c9"/>
-            <rect x="112" y="206" width="22" height="14" rx="4" fill="#ff2d35"/>
-            <rect x="404" y="196" width="24" height="5" rx="2" fill="#444"/>
-            <rect x="290" y="196" width="24" height="5" rx="2" fill="#444"/>
-            <text x="440" y="252" font-family="Lalezar,Cairo,sans-serif" font-size="22" fill="#fff" opacity=".9">Au2Ka</text>
-          </g>
-          <g class="wheel"><circle cx="208" cy="268" r="42" fill="#111"/><circle cx="208" cy="268" r="26" fill="#d6d6da"/><path d="M208 244v48M184 268h48M191 251l34 34M225 251l-34 34" stroke="#555" stroke-width="5"/><circle cx="208" cy="268" r="7" fill="#222"/></g>
-          <g class="wheel"><circle cx="500" cy="268" r="42" fill="#111"/><circle cx="500" cy="268" r="26" fill="#d6d6da"/><path d="M500 244v48M476 268h48M483 251l34 34M517 251l-34 34" stroke="#555" stroke-width="5"/><circle cx="500" cy="268" r="7" fill="#222"/></g>
-        </g>
-      </svg>
-      <span class="media-note">هنا يوضع فيديو الورشة لما يتوفر</span>
+      <figure class="photo"><img src="hero.jpg" alt="سيارة مرفوعة على رافعة وكبوتها مفتوح داخل ورشة صيانة" width="1600" height="1066" fetchpriority="high"></figure>
     </div>
   </div>
 </section>
@@ -309,6 +277,7 @@ footer img{height:28px;width:auto}
     <img src="logo-light.png" alt="Au2Ka" width="85" height="28">
     <span>ورشة أوتوكا لصيانة السيارات — Au2ka Car Maintenance Workshop</span>
     <span>الرقم الضريبي 312494230900003 · السجل التجاري 1009092594</span>
+    <span>صورة الواجهة: SL Autowerkes على Unsplash</span>
   </div>
 </footer>
 
