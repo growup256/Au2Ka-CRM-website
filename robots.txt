@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://au2ka.cloud/sitemap.xml
+Sitemap: https://au2ka.com/sitemap.xml
