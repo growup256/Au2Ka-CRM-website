@@ -65,8 +65,8 @@ img{max-width:100%;display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 26px;border-radius:12px;font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .15s,background .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:none}
-.b-red{background:var(--red);color:#fff;box-shadow:0 10px 30px -10px var(--red)}
-.b-red:hover{background:var(--red2)}
+.b-red{background:var(--red);color:#fff;box-shadow:0 6px 16px -6px rgba(0,0,0,.55)}
+.b-red:hover{background:#c10f16}
 .b-wht{background:#fff;color:#000}
 .b-out{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .btn svg{width:22px;height:22px;fill:currentColor;flex:none}
@@ -101,10 +101,9 @@ header .btn{min-height:44px;padding:6px 18px;font-size:15px}
 
 
 /* ticker */
-.ticker{background:#fff;color:#000;overflow:hidden;white-space:nowrap;border-block:4px solid #000}
-.ticker div{display:inline-flex;gap:40px;padding:12px 20px;font-family:Lalezar,Cairo,sans-serif;font-size:clamp(22px,2.6vw,30px);animation:tick 38s linear infinite}
+.ticker{background:#fff;color:#000;border-block:4px solid #000}
+.ticker div{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 30px;max-width:1240px;margin-inline:auto;padding:14px 20px;font-family:Lalezar,Cairo,sans-serif;font-size:clamp(20px,2.2vw,26px);line-height:1.3}
 .ticker b{font-weight:400;color:var(--red)}
-@keyframes tick{to{transform:translateX(50%)}}
 
 /* picker */
 .pick{background:var(--blk)}
@@ -130,16 +129,14 @@ h2 i{font-style:normal;color:var(--red2)}
 .res ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
 .res li{display:flex;gap:10px;align-items:flex-start;font-weight:600}
 .res li::before{content:"";flex:none;width:18px;height:18px;margin-top:5px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 5px #000}
-.res .hint{font-size:14.5px;color:#ffe1e2}
+.res .hint{font-size:14.5px;color:#fff}
 .res .btn{margin-top:auto}
 @media(max-width:900px){.tool{grid-template-columns:minmax(0,1fr)}.res{position:static}}
 
 /* services */
 .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .svc div{position:relative;background:#141416;border:1px solid var(--line);border-radius:20px;padding:24px;overflow:hidden;transition:transform .2s,border-color .2s}
-.svc div::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .3s}
-.svc div:hover{transform:translateY(-4px);border-color:#444}
-.svc div:hover::after{transform:none}
+.svc div:hover{transform:translateY(-4px);border-color:var(--red)}
 .svc svg{width:46px;height:46px;stroke:var(--red2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .svc h3{font-size:25px;margin:12px 0 6px}
 .svc p{color:var(--mute);font-size:15px}
@@ -165,7 +162,7 @@ h2 i{font-style:normal;color:var(--red2)}
 .plan .tag{align-self:flex-start;background:#000;color:#fff;font-size:13px;font-weight:800;padding:2px 12px;border-radius:999px}
 .plan h3{font-size:30px}
 .plan .d{color:var(--mute);font-size:15px}
-.plan.top .d{color:#ffe1e2}
+.plan.top .d{color:#fff}
 .price{font-family:Lalezar,sans-serif;font-size:56px;line-height:1}
 .price small{font:600 15px Cairo,sans-serif}
 .plan ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;flex:1}
@@ -328,8 +325,8 @@ const wa=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
 const $=id=>document.getElementById(id);
 
 const brands=['تويوتا','فورد','هيونداي','هوندا','مازدا','ميتسوبيشي','نيسان','إيسوزو','جي إم سي','كيا','شيفروليه','لكزس','ماهيندرا','سوزوكي','إم جي','جيب','دودج','كرايسلر','أخرى'];
-const tk=brands.slice(0,-1).map(b=>`<span>${b}</span><b>●</b>`).join('');
-$('tick').innerHTML=tk+tk;
+const tk=brands.slice(0,-1).map(b=>`<span>${b}</span>`).join('');
+$('tick').innerHTML=tk;
 
 const ic={
  engine:'<path d="M6 9h3l2-2h4l1 2h3v3h2v4h-2v3h-5l-2-2H8v-3H4v-4h2z"/><path d="M9 4h5M11.5 4v3"/>',
