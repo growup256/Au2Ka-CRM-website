@@ -241,8 +241,8 @@ footer img{height:28px;width:auto}
       <a href="#plans">الباقات</a>
       <a href="#visit">الموقع والمواعيد</a>
     </nav>
-    <a class="btn b-out js-portal" href="https://crm.au2ka.cloud/?portal=1">حسابي</a>
-    <a class="btn b-red js-portal" href="https://crm.au2ka.cloud/?portal=1&amp;join=1">إنشاء حساب</a>
+    <a class="btn b-out js-portal" href="https://my.au2ka.com/?portal=1">حسابي</a>
+    <a class="btn b-red js-portal" href="https://my.au2ka.com/?portal=1&amp;join=1">إنشاء حساب</a>
   </div>
 </header>
 
@@ -333,7 +333,7 @@ footer img{height:28px;width:auto}
           <li>تحجز موعدك القادم بنفسك</li>
           <li>رابط دعوة لأصحابك ونقاط لك</li>
         </ul>
-        <a class="btn b-red js-portal" href="https://crm.au2ka.cloud/?portal=1">ادخل حسابي</a>
+        <a class="btn b-red js-portal" href="https://my.au2ka.com/?portal=1">ادخل حسابي</a>
       </div>
       <div>
         <h3>أول مرة؟</h3>
@@ -342,7 +342,7 @@ footer img{height:28px;width:auto}
           <li>تسجّل مرة وحدة، وبعدها تدخل برقم جوالك</li>
           <li>إذا جاك رابط دعوة من صديق، ينحسب له تلقائي</li>
         </ul>
-        <a class="btn b-out js-portal" href="https://crm.au2ka.cloud/?portal=1&amp;join=1">سجّل معنا</a>
+        <a class="btn b-out js-portal" href="https://my.au2ka.com/?portal=1&amp;join=1">سجّل معنا</a>
       </div>
     </div>
   </div>
@@ -446,7 +446,7 @@ function render(){
 render();
 
 /* الحجز المباشر: الأوقات من النظام، والحجز يوصل شاشة المواعيد. لو النظام ما رد، يبقى واتساب. */
-const API='https://api-crm.au2ka.cloud/api/v1/public';
+const API='https://my.au2ka.com/api/v1/public';
 const bk={days:[],d:'',t:''};
 const dn=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const t12=t=>{const[h,m]=t.split(':').map(Number);return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h<12?' ص':' م')};
