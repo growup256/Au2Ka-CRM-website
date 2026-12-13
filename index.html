@@ -490,7 +490,7 @@ $('rSend').addEventListener('click',async()=>{
  try{
   const r=await fetch(API+'/web-booking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
    fullName:name,mobileNumber:mob,brand:st.b,model:$('model').value.trim()||null,
-   year:$('year').value.replace(/\D/g,'').slice(0,4)||null,problem:s[2],date:bk.d,time:bk.t,website:$('bWebsite').value})});
+   year:$('year').value.replace(/\D/g,'').slice(0,4)||null,problem:s[2],date:bk.d,time:bk.t,source:SRC,website:$('bWebsite').value})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(j.message||'ما قدرنا نرسل الحجز، جرّب مرة ثانية أو احجز على واتساب');
   $('rRef').textContent=j.reference;
@@ -510,7 +510,9 @@ const plans=[
 $('plansList').innerHTML=plans.map(([n,d,p,b,top])=>`<div class="plan${top?' top':''}">${top?'<span class="tag">الأكثر طلباً</span>':''}<h3>${n}</h3><p class="d">${d}</p><p class="price">${p} <small>ريال / سنة</small></p><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${top?'b-wht':'b-red'}" href="${wa('السلام عليكم، أبي أشترك في '+n)}">اشترك الآن</a></div>`).join('');
 
 for(const a of document.querySelectorAll('.js-wa'))a.href=wa('السلام عليكم، أبي أحجز موعد صيانة لسيارتي');
-{const r=new URLSearchParams(location.search).get('ref');if(r&&/^[A-Za-z0-9_-]{1,32}$/.test(r))for(const a of document.querySelectorAll('.js-portal'))a.href+='&ref='+r}
+// القناة التي جاء منها الزائر (au2ka.com/?src=tiktok): تُحفظ 30 يومًا على جهازه، وتُرسل مع الحجز وروابط الحساب ليتسجّل مصدر العميل في النظام.
+var SRC=(function(){const k='au2ka_src',q=(new URLSearchParams(location.search).get('src')||'').toLowerCase();try{if(/^[a-z]{1,20}$/.test(q)){localStorage.setItem(k,JSON.stringify({v:q,t:Date.now()}));return q}const o=JSON.parse(localStorage.getItem(k)||'null');if(o&&Date.now()-o.t<2592e6)return o.v}catch(e){}return /^[a-z]{1,20}$/.test(q)?q:null})();
+{const r=new URLSearchParams(location.search).get('ref');for(const a of document.querySelectorAll('.js-portal')){if(r&&/^[A-Za-z0-9_-]{1,32}$/.test(r))a.href+='&ref='+r;if(SRC)a.href+='&src='+SRC}}
 
 const names=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const order=[6,0,1,2,3,4,5];
