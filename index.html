@@ -53,6 +53,7 @@
 <style>
 :root{color-scheme:dark;--red:#e3141c;--red2:#ff2d35;--blk:#0a0a0a;--ink:#fff;--mute:#b9b9bd;--line:#262628}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 body{margin:0;background:var(--blk);color:var(--ink);font:16.5px/1.75 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Lalezar,Cairo,sans-serif;font-weight:400;line-height:1.1;margin:0}
@@ -135,6 +136,20 @@ h2 i{font-style:normal;color:var(--red2)}
 .res li::before{content:"";flex:none;width:18px;height:18px;margin-top:5px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 5px #000}
 .res .hint{font-size:14.5px;color:#fff}
 .res .btn{margin-top:auto}
+.res #rSend+.btn,.res .btn+.btn{margin-top:0}
+.res.live #rBtn{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff;min-height:44px;font-size:15px}
+.res .when-line{font-weight:800;font-size:17px;background:#000;border-radius:12px;padding:10px 14px}
+.res .err{background:#000;color:#ffb4b4;border-radius:12px;padding:10px 14px;font-weight:700;font-size:15px}
+.res .done{background:#000;border-radius:16px;padding:18px;display:grid;gap:6px}
+.res .done .ok{font-family:Lalezar,sans-serif;font-size:30px;line-height:1.2}
+.res #rSend:disabled{opacity:.6;cursor:wait;transform:none}
+.bk .chips+.chips{margin-top:10px}
+.times button{min-width:84px;font-variant-numeric:tabular-nums}
+.days-pick button{display:flex;flex-direction:column;line-height:1.25;padding:6px 14px}
+.days-pick button small{font-size:12px;opacity:.75}
+.days-pick button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.soft{color:#8a8a90;font-size:14.5px;margin-top:8px}
+.hp{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
 @media(max-width:900px){.tool{grid-template-columns:minmax(0,1fr)}.res{position:static}}
 
 /* services */
@@ -253,19 +268,25 @@ footer img{height:28px;width:auto}
 
 <section class="band pick" id="pick">
   <div class="wrap">
-    <div class="ph"><h2>اختر سيارتك، <i>ونقول لك وش بنسوي</i></h2><p>ثلاث نقرات، وتطلع لك رسالة حجز جاهزة على واتساب فيها كل التفاصيل.</p></div>
+    <div class="ph"><h2>اختر سيارتك، <i>ونقول لك وش بنسوي</i></h2><p>اختر سيارتك ووقتك، ويوصل حجزك للورشة مباشرة. وتقدر تحجز على واتساب بعد.</p></div>
     <div class="tool">
       <div>
         <div class="q"><h3><b>١</b>ماركة سيارتك</h3><div class="chips" id="brands"></div></div>
         <div class="q"><h3><b>٢</b>وش المشكلة؟</h3><div class="chips" id="probs"></div></div>
         <div class="q"><h3><b>٣</b>الموديل والسنة <small style="font:600 14px Cairo;color:#8a8a90">(اختياري)</small></h3><div class="row"><input id="model" placeholder="مثال: كامري" autocomplete="off"><input id="year" inputmode="numeric" placeholder="مثال: 2019" autocomplete="off" maxlength="4"></div></div>
+        <div class="q bk" id="qWhen" hidden><h3><b>٤</b>متى تجينا؟</h3><div class="chips days-pick" id="bDays"></div><div class="chips times" id="bTimes"></div><p class="soft" id="bNoTimes" hidden>هذا اليوم مليان أو مسكّر، اختر يوم ثاني.</p></div>
+        <div class="q bk" id="qWho" hidden><h3><b>٥</b>اسمك وجوالك</h3><div class="row"><input id="bName" placeholder="الاسم" autocomplete="name" maxlength="80"><input id="bMobile" type="tel" inputmode="tel" placeholder="05xxxxxxxx" autocomplete="tel" maxlength="20" dir="ltr"></div><input id="bWebsite" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
       </div>
       <aside class="res" aria-live="polite">
         <h3 id="rTitle">ابدأ باختيار الماركة</h3>
         <p class="car-line" id="rCar">سيارتك: —</p>
         <ul id="rList"></ul>
         <p class="hint" id="rHint">التكلفة النهائية تصلك على واتساب بعد الفحص، وما نبدأ إلا بموافقتك.</p>
+        <p class="when-line" id="rWhen" hidden></p>
+        <p class="err" id="rErr" role="alert" hidden></p>
+        <button class="btn b-wht" id="rSend" type="button" hidden>أكّد الحجز</button>
         <a class="btn b-wht" id="rBtn" href="https://wa.me/966555434812">أرسل طلب الحجز على واتساب</a>
+        <div class="done" id="rDone" hidden><p class="ok">✓ وصلنا حجزك</p><p>رقم الحجز: <b id="rRef" dir="ltr"></b></p><p>بنأكد لك الموعد على واتساب قريب. لو تبغى تغيّر شي، كلّمنا.</p></div>
       </aside>
     </div>
   </div>
@@ -423,6 +444,63 @@ function render(){
  $('rBtn').href=wa(msg);
 }
 render();
+
+/* الحجز المباشر: الأوقات من النظام، والحجز يوصل شاشة المواعيد. لو النظام ما رد، يبقى واتساب. */
+const API='https://api-crm.au2ka.cloud/api/v1/public';
+const bk={days:[],d:'',t:''};
+const dn=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const t12=t=>{const[h,m]=t.split(':').map(Number);return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h<12?' ص':' م')};
+function dayLabel(x,i){return i===0?'اليوم':i===1?'بكرة':dn[x.weekday]}
+function drawDays(){
+ $('bDays').innerHTML=bk.days.map((x,i)=>`<button type="button" aria-pressed="${x.date===bk.d}" data-d="${x.date}"${x.times.length?'':' disabled'}>${dayLabel(x,i)}<small>${x.date.slice(8)}/${x.date.slice(5,7)}</small></button>`).join('');
+ const day=bk.days.find(x=>x.date===bk.d);
+ $('bTimes').innerHTML=day?day.times.map(t=>`<button type="button" aria-pressed="${t===bk.t}" data-t="${t}">${t12(t)}</button>`).join(''):'';
+ $('bNoTimes').hidden=!day||day.times.length>0;
+}
+$('bDays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;bk.d=b.dataset.d;bk.t='';drawDays();render()});
+$('bTimes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bk.t=b.dataset.t;drawDays();render()});
+fetch(API+'/web-availability',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+ bk.days=(j.days||[]).filter(x=>x.isOpen);
+ const first=bk.days.find(x=>x.times.length);
+ if(!first)return;
+ bk.d=first.date;drawDays();
+ $('qWhen').hidden=$('qWho').hidden=false;$('rSend').hidden=false;$('rWhen').hidden=false;
+ document.querySelector('.res').classList.add('live');
+ $('rBtn').textContent='أو احجز على واتساب';
+ render();
+}).catch(()=>{});
+const _render=render;
+render=function(){
+ _render();
+ if($('rSend').hidden)return;
+ const day=bk.days.find(x=>x.date===bk.d),i=bk.days.indexOf(day);
+ $('rWhen').textContent='الموعد: '+(day&&bk.t?dayLabel(day,i)+' '+bk.d.slice(8)+'/'+bk.d.slice(5,7)+' — '+t12(bk.t):'اختر اليوم والوقت');
+};
+function showErr(m){$('rErr').textContent=m;$('rErr').hidden=!m}
+$('rSend').addEventListener('click',async()=>{
+ const name=$('bName').value.trim(),mob=$('bMobile').value.trim();
+ const s=svc[st.p];
+ if(!st.b)return showErr('اختر ماركة سيارتك');
+ if(!s)return showErr('اختر المشكلة');
+ if(!bk.d||!bk.t)return showErr('اختر اليوم والوقت');
+ if(name.length<2){$('bName').focus();return showErr('اكتب اسمك')}
+ if(mob.replace(/\D/g,'').length<9){$('bMobile').focus();return showErr('اكتب رقم جوالك')}
+ showErr('');
+ const btn=$('rSend');btn.disabled=true;btn.textContent='جاري الإرسال…';
+ try{
+  const r=await fetch(API+'/web-booking',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+   fullName:name,mobileNumber:mob,brand:st.b,model:$('model').value.trim()||null,
+   year:$('year').value.replace(/\D/g,'').slice(0,4)||null,problem:s[2],date:bk.d,time:bk.t,website:$('bWebsite').value})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.message||'ما قدرنا نرسل الحجز، جرّب مرة ثانية أو احجز على واتساب');
+  $('rRef').textContent=j.reference;
+  for(const id of ['rList','rHint','rSend','rErr','rWhen'])$(id).hidden=true;
+  $('rTitle').textContent='تم الحجز';$('rDone').hidden=false;
+ }catch(err){
+  showErr(err.message);btn.disabled=false;btn.textContent='أكّد الحجز';
+  if(/انحجز|ما عاد متاح/.test(err.message))fetch(API+'/web-availability',{cache:'no-store'}).then(r=>r.json()).then(j=>{bk.days=(j.days||[]).filter(x=>x.isOpen);bk.t='';drawDays();render()}).catch(()=>{});
+ }
+});
 
 const plans=[
  ['باقة الانطلاقة','صيانة دورية أساسية لسيارة واحدة طوال السنة','1,500',['زيارتان مجانيتان','خصم 5% على باقي الفواتير','تقرير فني شهري'],0],
